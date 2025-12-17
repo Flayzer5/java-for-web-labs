@@ -16,17 +16,22 @@ public class PC {
     private String name;
 
     @PostConstruct
-    public void init() {
-        System.out.println(">> PC Bean is going through Init.");
-    }
+    public void init() { System.out.println(">> PC Init"); }
 
     @PreDestroy
-    public void destroy() {
-        System.out.println(">> PC Bean will be destroyed now.");
-    }
+    public void destroy() { System.out.println(">> PC Destroy"); }
 
     public void printSpecs() {
         System.out.println("PC Name: " + name);
         System.out.println("Display: " + monitor);
+    }
+
+
+    public void turnOn() {
+        System.out.println("Computer is turning ON...");
+    }
+
+    public void installSoftware(String programName) {
+        System.out.println("Installing software: " + programName);
     }
 }
