@@ -1,11 +1,13 @@
 package com.example.lab1;
 
-public class Matrix {
-    private String type;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
-    public void setType(String type) {
-        this.type = type;
-    }
+@Component("ipsMatrix")
+public class Matrix {
+
+    @Value("${matrix.type}")
+    private String type;
 
     @Override
     public String toString() {

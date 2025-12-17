@@ -1,15 +1,28 @@
 package com.example.lab1;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+@Component
 public class PC {
+
+    @Autowired
     private Monitor monitor;
+
+    @Value("${pc.name}")
     private String name;
 
-    public void setMonitor(Monitor monitor) {
-        this.monitor = monitor;
+    @PostConstruct
+    public void init() {
+        System.out.println(">> PC Bean is going through Init.");
     }
 
-    public void setName(String name) {
-        this.name = name;
+    @PreDestroy
+    public void destroy() {
+        System.out.println(">> PC Bean will be destroyed now.");
     }
 
     public void printSpecs() {

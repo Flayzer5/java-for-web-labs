@@ -1,14 +1,16 @@
 package com.example.lab1;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class Main {
     public static void main(String[] args) {
-        ApplicationContext context = new ClassPathXmlApplicationContext("beans.xml");
+        AnnotationConfigApplicationContext context =
+                new AnnotationConfigApplicationContext(SpringConfig.class);
 
-        PC myPc = context.getBean("pcBean", PC.class);
+        PC myPc = context.getBean(PC.class);
 
         myPc.printSpecs();
+
+        context.close();
     }
 }
